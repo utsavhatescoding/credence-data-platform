@@ -1,0 +1,56 @@
+{
+  "title": "BRICS Bank Credit Risk Dataset",
+  "records": 623,
+  "banks": 51,
+  "countries": 5,
+  "yearMin": 2010,
+  "yearMax": 2025,
+  "readyRows": 548,
+  "reviewRows": 75,
+  "placeholderCells": 95,
+  "coveragePct": 88.0,
+  "countryStats": [
+    {
+      "country": "Brazil",
+      "banks": 5,
+      "observations": 60,
+      "yearMin": 2010,
+      "yearMax": 2024,
+      "readyRows": 32
+    },
+    {
+      "country": "China",
+      "banks": 14,
+      "observations": 186,
+      "yearMin": 2010,
+      "yearMax": 2024,
+      "readyRows": 186
+    },
+    {
+      "country": "India",
+      "banks": 22,
+      "observations": 290,
+      "yearMin": 2010,
+      "yearMax": 2025,
+      "readyRows": 289
+    },
+    {
+      "country": "Russia",
+      "banks": 6,
+      "observations": 55,
+      "yearMin": 2010,
+      "yearMax": 2024,
+      "readyRows": 10
+    },
+    {
+      "country": "South Africa",
+      "banks": 4,
+      "observations": 32,
+      "yearMin": 2010,
+      "yearMax": 2024,
+      "readyRows": 31
+    }
+  ],
+  "generatedFrom": "loan_data_brics.xlsx",
+  "currency": "USD million"
+}

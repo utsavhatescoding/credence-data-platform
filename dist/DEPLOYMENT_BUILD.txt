@@ -1,0 +1,3 @@
+Credence Data production build.
+The embedded demo dataset is intentionally excluded.
+Data is available only through authenticated Supabase requests governed by RLS.

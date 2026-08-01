@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Credence Data — institutional firm intelligence and configurable data delivery." />
+  <meta name="theme-color" content="#173f35" />
+  <title>Credence Data — Product Preview</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-shell" id="loginShell">
+    <div class="login-visual">
+      <div class="brand-lockup brand-lockup--light">
+        <img src="assets/mark.svg" alt="Credence Data" />
+        <div><strong>Credence</strong><span>Data</span></div>
+      </div>
+      <div class="login-copy">
+        <div class="eyebrow eyebrow--light"><span></span> Institutional intelligence infrastructure</div>
+        <h1>Data institutions<br/>can trust and use.</h1>
+        <p>A secure workspace for verified firm-level data, configurable extracts, and auditable delivery.</p>
+      </div>
+      <div class="login-proof">
+        <div><strong>51</strong><span>Banks</span></div>
+        <div><strong>623</strong><span>Observations</span></div>
+        <div><strong>2010–25</strong><span>Coverage</span></div>
+      </div>
+      <div class="login-grid"></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand brand-lockup">
+          <img src="assets/mark.svg" alt="Credence Data" />
+          <div><strong>Credence</strong><span>Data</span></div>
+        </div>
+        <div class="login-badge" id="loginBadge">INSTITUTIONAL ACCESS</div>
+        <h2>Sign in to your institution</h2>
+        <p id="loginDescription">Use your approved work account to access licensed datasets.</p>
+        <form id="loginForm">
+          <label>Work email<input type="email" id="loginEmail" autocomplete="email" placeholder="name@institution.com" required /></label>
+          <label>Password
+            <div class="password-wrap"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Your password" required /><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+          </label>
+          <div class="login-meta"><label class="check"><input type="checkbox" id="rememberDevice" checked /> <span>Remember this device</span></label><button type="button" class="text-button" id="forgotPassword">Forgot password?</button></div>
+          <button class="primary-button primary-button--wide" type="submit"><span>Enter workspace</span><span aria-hidden="true">→</span></button>
+          <div class="login-error hidden" id="loginError" role="alert"></div>
+          <div class="demo-note" id="loginModeNote"><span class="status-dot"></span><div><strong>Protected institutional workspace</strong><small>Access is controlled by your organisation and dataset licence.</small></div></div>
+        </form>
+      </div>
+      <div class="login-footer">Protected workspace · Institutional use only</div>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-lockup brand-lockup--light">
+          <img src="assets/mark.svg" alt="Credence Data" />
+          <div><strong>Credence</strong><span>Data</span></div>
+        </div>
+        <button class="icon-button icon-button--dark sidebar-close" id="sidebarClose" aria-label="Close navigation">×</button>
+      </div>
+      <div class="workspace-chip">
+        <div class="workspace-avatar" id="workspaceAvatar">CD</div>
+        <div><span id="workspaceName">Credence Data</span><small id="workspaceRole">Research workspace</small></div>
+        <button aria-label="Workspace options">⌄</button>
+      </div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-view="explorer"><span class="nav-icon">▦</span><span>Data Explorer</span></button>
+        <button class="nav-item" data-view="exports"><span class="nav-icon">⇩</span><span>Institution Export</span></button>
+        <button class="nav-item" data-view="profiles"><span class="nav-icon">▤</span><span>Bank Profiles</span></button>
+        <button class="nav-item" data-view="compare"><span class="nav-icon">≋</span><span>Compare</span></button>
+        <div class="nav-label">DATA GOVERNANCE</div>
+        <button class="nav-item" data-view="quality"><span class="nav-icon">◇</span><span>Data Quality</span><span class="nav-count" id="reviewNavCount">—</span></button>
+        <button class="nav-item" data-view="dictionary"><span class="nav-icon">Aa</span><span>Data Dictionary</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="secure-card"><div class="secure-icon">✓</div><div><strong id="securityLabel">Controlled dataset</strong><span id="connectionLabel">Checking connection…</span></div></div>
+        <button class="profile-button" id="profileButton" aria-expanded="false"><span class="user-avatar" id="userAvatar">UA</span><span><strong id="userName">Workspace user</strong><small id="userRole">Institution member</small></span><span>•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>Credence Data</span><b>/</b><strong id="viewCrumb">Overview</strong></div></div>
+        <div class="topbar-right">
+          <button class="dataset-pill" id="datasetPill"><span class="live-dot"></span><span id="datasetName">BRICS Credit Risk</span> <b>⌄</b></button>
+          <button class="icon-button" title="Search">⌕</button>
+          <button class="icon-button" title="Notifications">◌<span class="notification-dot"></span></button>
+          <button class="top-avatar" id="topAvatar" aria-label="Account menu">UA</button>
+          <div class="account-menu hidden" id="accountMenu"><div><strong id="accountEmail">Workspace user</strong><span id="accountOrg">Institution</span></div><button id="signOutButton">Sign out</button></div>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span></span> BRICS BANK CREDIT RISK</div><h1>Institutional data overview</h1><p>Verified bank-level loan, provision, and non-performing loan intelligence.</p></div>
+            <div class="heading-actions"><button class="secondary-button" data-jump="quality">Review data quality</button><button class="primary-button" data-jump="exports">Create extract <span>→</span></button></div>
+          </div>
+          <div class="notice-bar"><div class="notice-icon">i</div><div><strong id="noticeTitle">Dataset workspace</strong><span id="noticeText">Preparing data summary…</span></div><button data-jump="dictionary">View methodology</button></div>
+          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="dashboard-grid dashboard-grid--main">
+            <article class="panel panel--wide">
+              <div class="panel-head"><div><span class="panel-kicker">CREDIT EXPOSURE</span><h3>Latest total loans by country</h3></div><div class="metric-label">USD million</div></div>
+              <div class="chart-area" id="countryExposureChart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><span class="panel-kicker">DATA READINESS</span><h3>Publication status</h3></div><button class="panel-link" data-jump="quality">Details</button></div>
+              <div id="readinessDonut" class="donut-wrap"></div>
+              <div class="donut-legend" id="readinessLegend"></div>
+            </article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel panel--wide">
+              <div class="panel-head"><div><span class="panel-kicker">RISK TREND</span><h3>Average NPL ratio by country</h3></div><select id="trendCountryFilter" class="compact-select"><option value="all">All countries</option></select></div>
+              <div class="chart-area chart-area--line" id="nplTrendChart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><span class="panel-kicker">COVERAGE</span><h3>Country universe</h3></div></div>
+              <div class="coverage-list" id="coverageList"></div>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-head"><div><span class="panel-kicker">RECENT COVERAGE</span><h3>Latest bank observations</h3></div><button class="panel-link" data-jump="explorer">Open explorer</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Institution</th><th>Country</th><th>Year</th><th class="num">Total loans</th><th class="num">NPL ratio</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="view-explorer">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> QUERY WORKSPACE</div><h1>Data Explorer</h1><p>Filter the master dataset and export the exact records your institution needs.</p></div><div class="heading-actions"><button class="secondary-button" id="resetExplorer">Reset filters</button><button class="primary-button" id="downloadExplorer">Download current view <span>⇩</span></button></div></div>
+          <article class="panel filter-panel">
+            <div class="filter-grid">
+              <label>Country<select id="filterCountry"><option value="all">All countries</option></select></label>
+              <label>Bank<select id="filterBank"><option value="all">All banks</option></select></label>
+              <label>From year<select id="filterYearFrom"></select></label>
+              <label>To year<select id="filterYearTo"></select></label>
+              <label>Quality status<select id="filterQuality"><option value="all">All records</option><option value="Ready">Ready</option><option value="Review">Needs review</option></select></label>
+              <label>Search<input id="filterSearch" type="search" placeholder="Search institution…" /></label>
+            </div>
+          </article>
+          <div class="result-toolbar"><div><strong id="resultCount">0 records</strong><span id="filterSummary">Master dataset</span></div><div class="toolbar-actions"><button class="chip-button active" data-density="comfortable">Comfortable</button><button class="chip-button" data-density="compact">Compact</button><button class="icon-button" id="columnButton" title="Columns">☷</button></div></div>
+          <article class="panel table-panel"><div class="table-wrap table-wrap--large"><table id="explorerTable"><thead><tr><th>Country</th><th>Institution</th><th>Year</th><th class="num">LLP (USD mn)</th><th class="num">Total loans (USD mn)</th><th class="num">NPL value (USD mn)</th><th class="num">NPL ratio</th><th>Status</th></tr></thead><tbody id="explorerRows"></tbody></table></div><div class="pagination"><button id="prevPage">← Previous</button><span id="pageLabel">Page 1</span><button id="nextPage">Next →</button></div></article>
+        </section>
+
+        <section class="view" id="view-exports">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> CLIENT-SPECIFIC DELIVERY</div><h1>Institution Export</h1><p>Configure, preview, and download data in the structure required by the client.</p></div><div class="heading-actions"><button class="secondary-button" id="saveTemplate">Save template</button><button class="primary-button" id="downloadCustomExport">Generate CSV <span>⇩</span></button></div></div>
+          <div class="export-layout">
+            <div class="export-config">
+              <article class="panel">
+                <div class="step-head"><span>01</span><div><h3>Dataset scope</h3><p>Define institutions and reporting period.</p></div></div>
+                <div class="form-grid"><label>Country<select id="exportCountry"><option value="all">All countries</option></select></label><label>Institution<select id="exportBank"><option value="all">All institutions</option></select></label><label>From<select id="exportYearFrom"></select></label><label>To<select id="exportYearTo"></select></label></div>
+              </article>
+              <article class="panel">
+                <div class="step-head"><span>02</span><div><h3>Output structure</h3><p>Select format and client-facing column names.</p></div></div>
+                <div class="segmented" id="formatToggle"><button class="active" data-format="wide">Wide records</button><button data-format="long">Long panel</button></div>
+                <div class="column-mapper" id="columnMapper"></div>
+              </article>
+              <article class="panel">
+                <div class="step-head"><span>03</span><div><h3>Delivery controls</h3><p>Apply publication and missing-data rules.</p></div></div>
+                <div class="form-grid"><label>Quality rule<select id="exportQuality"><option value="Ready">Ready records only</option><option value="all">Include review records</option></select></label><label>Missing values<select id="missingRule"><option value="blank">Leave blank</option><option value="NA">Write N/A</option><option value="null">Write null</option></select></label></div>
+                <label class="check card-check"><input type="checkbox" id="includeMetadata" checked /><span><strong>Include data status</strong><small>Add a quality-status column to every exported record.</small></span></label>
+              </article>
+            </div>
+            <aside class="export-preview panel">
+              <div class="panel-head"><div><span class="panel-kicker">LIVE PREVIEW</span><h3 id="previewTitle">Institutional extract</h3></div><span class="preview-badge" id="previewCount">0 rows</span></div>
+              <div class="file-card"><div class="file-icon">CSV</div><div><strong id="fileNamePreview">credence_export.csv</strong><span id="fileMetaPreview">Preparing preview…</span></div><span class="file-status">Ready</span></div>
+              <div class="preview-table-wrap"><table id="previewTable"><thead></thead><tbody></tbody></table></div>
+              <div class="preview-note"><span>✓</span><div><strong>Structure is client-configurable</strong><p>Saved templates can be mapped to each institution when the backend is connected.</p></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-profiles">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> INSTITUTION PROFILE</div><h1>Bank Profiles</h1><p>Review a bank’s historical credit-risk record in one consistent view.</p></div><div class="heading-actions"><select id="profileBank" class="large-select"></select><button class="secondary-button" id="downloadProfile">Export profile</button></div></div>
+          <div class="profile-banner panel"><div><div class="country-flag" id="profileFlag">BR</div><div><span id="profileCountry">Country</span><h2 id="profileName">Bank name</h2><p id="profileCoverage">Coverage period</p></div></div><div class="profile-status"><span class="status-dot"></span><div><strong>Dataset active</strong><small id="profileStatusText">Latest record ready</small></div></div></div>
+          <div class="kpi-grid" id="profileKpis"></div>
+          <div class="dashboard-grid dashboard-grid--equal"><article class="panel"><div class="panel-head"><div><span class="panel-kicker">BALANCE SHEET</span><h3>Total loans</h3></div><span class="metric-label">USD million</span></div><div class="chart-area chart-area--line" id="profileLoansChart"></div></article><article class="panel"><div class="panel-head"><div><span class="panel-kicker">ASSET QUALITY</span><h3>NPL ratio</h3></div><span class="metric-label">Percent</span></div><div class="chart-area chart-area--line" id="profileNplChart"></div></article></div>
+          <article class="panel"><div class="panel-head"><div><span class="panel-kicker">HISTORICAL SERIES</span><h3>Annual observations</h3></div></div><div class="table-wrap"><table><thead><tr><th>Year</th><th class="num">Loan loss provision</th><th class="num">Total loans</th><th class="num">NPL value</th><th class="num">NPL ratio</th><th>Status</th></tr></thead><tbody id="profileRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-compare">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> PEER ANALYSIS</div><h1>Compare institutions</h1><p>Benchmark selected banks using a consistent historical series.</p></div><div class="heading-actions"><select id="compareMetric" class="large-select"><option value="nplRatioPct">NPL Ratio (%)</option><option value="totalLoansUsdMn">Total Loans (USD mn)</option><option value="llpUsdMn">LLP (USD mn)</option><option value="nplValueUsdMn">NPL Value (USD mn)</option></select><button class="secondary-button" id="clearCompare">Clear</button></div></div>
+          <article class="panel"><div class="compare-selectors" id="compareSelectors"></div></article>
+          <article class="panel"><div class="panel-head"><div><span class="panel-kicker">HISTORICAL BENCHMARK</span><h3 id="compareChartTitle">NPL Ratio (%)</h3></div><span class="metric-label" id="compareUnit">Percent</span></div><div class="chart-area chart-area--compare" id="compareChart"></div><div class="series-legend" id="compareLegend"></div></article>
+          <div class="comparison-cards" id="comparisonCards"></div>
+        </section>
+
+        <section class="view" id="view-quality">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> DATA GOVERNANCE</div><h1>Data Quality</h1><p>Review publication readiness, flagged source values, and coverage gaps.</p></div><div class="heading-actions"><button class="secondary-button" id="downloadQualityLog">Download issue log</button><button class="primary-button" data-jump="explorer">Open affected records <span>→</span></button></div></div>
+          <div class="kpi-grid" id="qualityKpis"></div>
+          <div class="dashboard-grid dashboard-grid--quality"><article class="panel"><div class="panel-head"><div><span class="panel-kicker">READINESS BY COUNTRY</span><h3>Publishable observations</h3></div></div><div id="qualityCountryBars" class="quality-bars"></div></article><article class="panel"><div class="panel-head"><div><span class="panel-kicker">CONTROL FRAMEWORK</span><h3>Current validation rules</h3></div></div><div class="rule-list"><div><span>01</span><div><strong>Numeric type validation</strong><small>Metric fields must resolve to a numeric value.</small></div><b>Active</b></div><div><span>02</span><div><strong>Placeholder detection</strong><small>Source sentinel value “93” is withheld from publication.</small></div><b>Active</b></div><div><span>03</span><div><strong>Unique bank-year key</strong><small>Duplicate institution-period rows are not permitted.</small></div><b>Passed</b></div><div><span>04</span><div><strong>Source provenance</strong><small>Source-document linking will activate with the database.</small></div><b class="pending">Next phase</b></div></div></article></div>
+          <article class="panel"><div class="panel-head"><div><span class="panel-kicker">ISSUE REGISTER</span><h3>Records requiring analyst review</h3></div><span class="preview-badge" id="issueCount">0 issues</span></div><div class="table-wrap table-wrap--large"><table><thead><tr><th>Country</th><th>Institution</th><th>Year</th><th>Flagged fields</th><th>Status</th></tr></thead><tbody id="qualityRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-dictionary">
+          <div class="page-heading"><div><div class="eyebrow"><span></span> GOVERNED DEFINITIONS</div><h1>Data Dictionary</h1><p>Standard definitions used across the institutional master dataset.</p></div><div class="heading-actions"><button class="secondary-button" id="downloadDictionary">Download dictionary</button></div></div>
+          <div class="dictionary-grid" id="dictionaryCards"></div>
+          <article class="panel standards-panel"><div><span class="panel-kicker">MASTER DATA STANDARD</span><h3>Canonical observation structure</h3><p>Every record is stored against a unique institution and reporting year, with standardized units and a publication status.</p></div><div class="code-schema"><span>institution_id</span><span>country</span><span>fiscal_year</span><span>variable_id</span><span>value</span><span>unit</span><span>quality_status</span><span>source_id</span></div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="loading-screen" id="loadingScreen"><div class="loading-mark"><img src="assets/mark.svg" alt="" /><span></span></div><strong>Opening secure workspace</strong><small>Loading authorised data…</small></div>
+
+  <div class="toast" id="toast"><span>✓</span><div><strong id="toastTitle">Done</strong><small id="toastMessage">Action completed.</small></div></div>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <script src="config.js"></script>
+  <script src="demo-config.js"></script>
+  <script src="backend.js"></script>
+  <script src="data/loan-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
