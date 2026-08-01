@@ -115,6 +115,8 @@
     state.filteredRows = DATA.slice();
     state.workspace = workspace;
     updateWorkspaceIdentity(workspace, mode);
+    const canImport = mode === 'supabase' && ['owner','admin'].includes(String(workspace?.role || '').toLowerCase());
+    if ($('importsNav')) $('importsNav').classList.toggle('hidden', !canImport);
     $('loginShell').classList.add('hidden');
     $('appShell').classList.remove('hidden');
     setLoading(false);
@@ -122,6 +124,13 @@
       state.initialized = true;
       initializeProduct();
     }
+    window.CredenceApp = {
+      getWorkspace: () => state.workspace,
+      getRows: () => DATA.slice(),
+      reloadWorkspace: loadLiveWorkspace,
+      showToast
+    };
+    document.dispatchEvent(new CustomEvent('credence:workspace-ready', { detail: { workspace, mode } }));
     showToast(mode === 'supabase' ? 'Secure data loaded' : 'Demo data loaded', `${SUMMARY.records} bank-year records are available.`);
   }
 
@@ -339,6 +348,7 @@
       if (view === 'exports') renderExportPreview();
       if (view === 'profiles') renderProfile();
       if (view === 'compare') renderCompare();
+      if (view === 'imports') window.CredenceAdmin?.render?.();
     }
     $$('.nav-item').forEach(item => item.addEventListener('click', () => go(item.dataset.view)));
     $$('[data-jump]').forEach(btn => btn.addEventListener('click', () => go(btn.dataset.jump)));

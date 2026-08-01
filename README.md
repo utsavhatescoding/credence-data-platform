@@ -20,6 +20,8 @@ This package contains two deliberately separate experiences:
 - Institution-level saved export templates
 - Export history/audit records
 - Production build that excludes the sample workbook and browser data files
+- Owner/admin spreadsheet imports with private source storage
+- CSV and Excel column mapping, staging, server validation, and controlled publication
 
 ## Sample dataset
 
@@ -66,6 +68,7 @@ In **SQL Editor**, run these files in order:
 
 1. `supabase/schema.sql`
 2. `supabase/seed.sql`
+3. `supabase/002_admin_imports.sql`
 
 The schema creates the organisation, access, dataset, firm, period, observation, export-template, export-history, and audit structures. Row Level Security is enabled on all client-accessible tables.
 
@@ -235,9 +238,27 @@ firm
 
 This allows additional financial or ESG variables to be added without redesigning the platform.
 
+## Internal data-import administration
+
+Owners and admins now see **Data Imports** in the product navigation. The workflow is:
+
+1. Upload a CSV, XLSX, or XLS file up to 6 MB.
+2. Select the worksheet when the workbook contains multiple sheets.
+3. Map source columns to the governed institution, country, year, and financial-variable fields.
+4. Review client-side validation results.
+5. Upload the original source into the private `data-imports` Storage bucket.
+6. Stage normalized rows in `import_rows`.
+7. Run database-side validation.
+8. Exclude confirmed error rows when appropriate.
+9. Publish approved rows using an audited upsert into the live dataset.
+
+Run `supabase/002_admin_imports.sql` before using this interface. It creates the staging tables, private Storage bucket, RLS policies, and publication functions. The source file is not copied into the Netlify deployment.
+
+The included `templates/credence-import-template.csv` provides the standard pilot structure. The mapper can also accept different column names.
+
 ## Current product boundary
 
-This is the first secure production pilot. The next engineering milestone is the internal data-administration interface for spreadsheet upload, column mapping, analyst review, approval, and publication. Until that interface is added, new governed datasets should be imported through reviewed seed/import scripts rather than direct client-side uploads.
+This is a secure production pilot, not yet a complete enterprise data-management suite. Publication currently supports the four governed pilot variables and uses institution + country code + fiscal year as the upsert key. More complex transformations, multi-currency normalization, approval by two separate analysts, and source-document page citations should be added before scaling to many datasets and teams.
 
 ## Official references
 

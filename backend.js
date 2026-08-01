@@ -234,6 +234,86 @@
     };
   }
 
+
+  async function rpc(name, body = {}) {
+    const { payload } = await rest(`rpc/${encode(name)}`, {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body
+    });
+    return payload;
+  }
+
+  async function uploadImportFile(path, file) {
+    const session = await getValidSession();
+    if (!session?.access_token) throw new CredenceBackendError('Your session has expired. Please sign in again.', 401);
+    const safePath = String(path).split('/').map(encodeURIComponent).join('/');
+    const { payload } = await rawRequest(`/storage/v1/object/data-imports/${safePath}`, {
+      method: 'POST',
+      headers: {
+        apikey: config.supabasePublishableKey,
+        Authorization: `Bearer ${session.access_token}`,
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-upsert': 'false'
+      },
+      body: file
+    });
+    return payload;
+  }
+
+  async function createImportBatch({ datasetId, filename, storagePath, fileSize, mimeType, sheetName, mapping }) {
+    return rpc('create_import_batch', {
+      p_dataset_id: datasetId,
+      p_source_filename: filename,
+      p_storage_path: storagePath,
+      p_file_size: fileSize || 0,
+      p_mime_type: mimeType || null,
+      p_sheet_name: sheetName || null,
+      p_mapping: mapping || {}
+    });
+  }
+
+  async function stageImportRows(batchId, rows) {
+    return rpc('stage_import_rows', { p_batch_id: batchId, p_rows: rows });
+  }
+
+  async function validateImportBatch(batchId) {
+    return rpc('validate_import_batch', { p_batch_id: batchId });
+  }
+
+  async function excludeImportErrors(batchId) {
+    return rpc('exclude_import_errors', { p_batch_id: batchId });
+  }
+
+  async function publishImportBatch(batchId) {
+    return rpc('publish_import_batch', { p_batch_id: batchId });
+  }
+
+  async function listImportBatches(organizationId, datasetId) {
+    const query = [
+      'import_batches?',
+      'select=id,source_filename,sheet_name,status,row_count,valid_count,warning_count,error_count,excluded_count,validation_summary,created_at,validated_at,published_at,created_by',
+      `&organization_id=eq.${encode(organizationId)}`,
+      `&dataset_id=eq.${encode(datasetId)}`,
+      '&order=created_at.desc',
+      '&limit=30'
+    ].join('');
+    const { payload } = await rest(query);
+    return payload || [];
+  }
+
+  async function getImportRows(batchId, limit = 1000) {
+    const query = [
+      'import_rows?',
+      'select=id,row_number,normalized_data,validation_status,issues,is_excluded',
+      `&batch_id=eq.${encode(batchId)}`,
+      '&order=row_number.asc',
+      `&limit=${Math.max(1, Math.min(5000, Number(limit) || 1000))}`
+    ].join('');
+    const { payload } = await rest(query);
+    return payload || [];
+  }
+
   async function saveExportTemplate({ organizationId, name, format, configuration, isDefault = false }) {
     const { payload } = await rest('export_templates', {
       method: 'POST',
@@ -276,6 +356,14 @@
     signOut,
     requestPasswordReset,
     getWorkspace,
+    uploadImportFile,
+    createImportBatch,
+    stageImportRows,
+    validateImportBatch,
+    excludeImportErrors,
+    publishImportBatch,
+    listImportBatches,
+    getImportRows,
     saveExportTemplate,
     recordExport,
     Error: CredenceBackendError

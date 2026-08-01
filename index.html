@@ -73,6 +73,7 @@
         <button class="nav-item" data-view="profiles"><span class="nav-icon">▤</span><span>Bank Profiles</span></button>
         <button class="nav-item" data-view="compare"><span class="nav-icon">≋</span><span>Compare</span></button>
         <div class="nav-label">DATA GOVERNANCE</div>
+        <button class="nav-item hidden" id="importsNav" data-view="imports"><span class="nav-icon">⇧</span><span>Data Imports</span></button>
         <button class="nav-item" data-view="quality"><span class="nav-icon">◇</span><span>Data Quality</span><span class="nav-count" id="reviewNavCount">—</span></button>
         <button class="nav-item" data-view="dictionary"><span class="nav-icon">Aa</span><span>Data Dictionary</span></button>
       </nav>
@@ -188,6 +189,86 @@
           <div class="comparison-cards" id="comparisonCards"></div>
         </section>
 
+
+        <section class="view" id="view-imports">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span></span> INTERNAL DATA OPERATIONS</div><h1>Data Imports</h1><p>Upload, map, validate, and publish governed spreadsheet data without running SQL.</p></div>
+            <div class="heading-actions"><span class="admin-access-pill">OWNER / ADMIN</span><a class="secondary-button" href="templates/credence-import-template.csv" download>Download template</a><button class="secondary-button" id="refreshImports">Refresh history</button></div>
+          </div>
+
+          <div class="import-process">
+            <div class="import-process-step active" data-import-step="1"><span>01</span><div><strong>Upload</strong><small>Select a private CSV or Excel source.</small></div></div>
+            <div class="import-process-line"></div>
+            <div class="import-process-step" data-import-step="2"><span>02</span><div><strong>Map</strong><small>Match source columns to governed fields.</small></div></div>
+            <div class="import-process-line"></div>
+            <div class="import-process-step" data-import-step="3"><span>03</span><div><strong>Validate</strong><small>Review errors, warnings, and duplicates.</small></div></div>
+            <div class="import-process-line"></div>
+            <div class="import-process-step" data-import-step="4"><span>04</span><div><strong>Publish</strong><small>Upsert approved rows into the live dataset.</small></div></div>
+          </div>
+
+          <div class="import-layout">
+            <div class="import-main">
+              <article class="panel import-upload-panel" id="importUploadPanel">
+                <div class="panel-head"><div><span class="panel-kicker">PRIVATE SOURCE FILE</span><h3>Start a governed import</h3></div><span class="secure-file-badge">Private storage</span></div>
+                <label class="file-drop" id="importDropzone">
+                  <input type="file" id="importFile" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" />
+                  <span class="file-drop-icon">⇧</span>
+                  <strong>Drop a CSV or Excel file here</strong>
+                  <small>or click to browse · maximum 6 MB</small>
+                  <em id="importFileName">No file selected</em>
+                </label>
+                <div class="import-file-options hidden" id="importFileOptions">
+                  <label id="importSheetLabel" class="hidden">Worksheet<select id="importSheet"></select></label>
+                  <label>Source placeholder values<input id="importSentinels" value="93" placeholder="Example: 93, N/A, -" /></label>
+                  <div class="source-summary" id="importSourceSummary"></div>
+                </div>
+              </article>
+
+              <article class="panel hidden" id="importMappingPanel">
+                <div class="panel-head"><div><span class="panel-kicker">CANONICAL MAPPING</span><h3>Map source columns</h3><p>Required identity fields are marked. Financial variables may remain unmapped.</p></div><button class="text-button" id="resetMapping">Reset suggestions</button></div>
+                <div class="mapping-table" id="importMappingGrid"></div>
+                <div class="mapping-footer"><div><strong id="mappingStatus">Complete the required mappings</strong><small>Nothing is uploaded until you stage the import.</small></div><button class="primary-button" id="validateImportLocal">Validate file <span>→</span></button></div>
+              </article>
+
+              <article class="panel hidden" id="importValidationPanel">
+                <div class="panel-head"><div><span class="panel-kicker">PRE-PUBLICATION REVIEW</span><h3>Validation results</h3><p>Client-side checks provide an early preview. Supabase repeats validation after staging.</p></div><span class="preview-badge" id="importValidationBadge">0 rows</span></div>
+                <div class="validation-kpis" id="importValidationKpis"></div>
+                <div class="table-wrap import-preview-table"><table><thead id="importPreviewHead"></thead><tbody id="importPreviewRows"></tbody></table></div>
+                <div class="validation-actions">
+                  <div class="validation-note" id="importValidationNote"></div>
+                  <button class="primary-button" id="stageImport">Upload to staging <span>⇧</span></button>
+                </div>
+              </article>
+
+              <article class="panel hidden" id="importPublishPanel">
+                <div class="panel-head"><div><span class="panel-kicker">SERVER-VALIDATED BATCH</span><h3>Publication approval</h3><p>The original file is private, staged rows are auditable, and publication updates existing institution-years.</p></div><span class="status-pill" id="importBatchStatus">Validated</span></div>
+                <div class="batch-summary" id="importBatchSummary"></div>
+                <div class="import-server-issues hidden" id="importServerIssues"></div>
+                <div class="publish-control">
+                  <div class="publish-warning"><span>!</span><div><strong>Publication is an upsert</strong><small>Matching institution-year-variable records will be replaced with values from this approved source.</small></div></div>
+                  <div class="publish-buttons"><button class="secondary-button hidden" id="excludeImportErrors">Exclude error rows</button><button class="primary-button" id="publishImport">Publish to dataset <span>✓</span></button></div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="import-sidebar">
+              <article class="panel governance-card">
+                <span class="panel-kicker">CONTROL FRAMEWORK</span><h3>What the system protects</h3>
+                <div class="governance-list">
+                  <div><span>✓</span><p><strong>Role restricted</strong><small>Only owners and admins can stage or publish.</small></p></div>
+                  <div><span>✓</span><p><strong>Private source storage</strong><small>Uploaded files are not public website assets.</small></p></div>
+                  <div><span>✓</span><p><strong>Staging first</strong><small>Rows cannot enter the live dataset before validation.</small></p></div>
+                  <div><span>✓</span><p><strong>Audit trail</strong><small>Creation, validation, and publication are recorded.</small></p></div>
+                </div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><div><span class="panel-kicker">RECENT ACTIVITY</span><h3>Import history</h3></div></div>
+                <div class="import-history" id="importHistory"><div class="chart-empty">No imports loaded yet.</div></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
         <section class="view" id="view-quality">
           <div class="page-heading"><div><div class="eyebrow"><span></span> DATA GOVERNANCE</div><h1>Data Quality</h1><p>Review publication readiness, flagged source values, and coverage gaps.</p></div><div class="heading-actions"><button class="secondary-button" id="downloadQualityLog">Download issue log</button><button class="primary-button" data-jump="explorer">Open affected records <span>→</span></button></div></div>
           <div class="kpi-grid" id="qualityKpis"></div>
@@ -209,7 +290,9 @@
   <div class="toast" id="toast"><span>✓</span><div><strong id="toastTitle">Done</strong><small id="toastMessage">Action completed.</small></div></div>
   <div class="sidebar-scrim" id="sidebarScrim"></div>
   <script src="config.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="backend.js"></script>
+  <script src="admin.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
