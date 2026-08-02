@@ -89,7 +89,7 @@
   function updateWorkspaceIdentity(workspace, mode) {
     const orgName = workspace?.organization?.name || 'Demo Institution';
     const role = workspace?.role || 'demo analyst';
-    const email = workspace?.user?.email || 'demo@credence.local';
+    const email = workspace?.user?.email || 'demo@annapurnadata.local';
     const displayName = workspace?.user?.user_metadata?.full_name || email.split('@')[0].replace(/[._-]+/g, ' ');
     const avatar = initials(displayName || 'User');
     const datasetName = workspace?.dataset?.name || 'BRICS Bank Credit Risk';
@@ -183,7 +183,7 @@
         activateWorkspace(DEMO_DATA, {
           organization: { name: 'Demo Institution' },
           role: 'demo analyst',
-          user: { email: 'demo@credence.local', user_metadata: { full_name: 'Demo Analyst' } },
+          user: { email: 'demo@annapurnadata.local', user_metadata: { full_name: 'Demo Analyst' } },
           dataset: { name: 'BRICS Bank Credit Risk' }
         }, 'demo');
         return;
@@ -217,13 +217,13 @@
       $('loginDescription').textContent = 'Preview the complete product using the embedded governed sample dataset.';
       $('loginModeNote').querySelector('strong').textContent = 'Demo mode enabled';
       $('loginModeNote').querySelector('small').textContent = 'Click Enter workspace. Configure Supabase to activate real institutional authentication.';
-      $('loginEmail').value = 'demo@credence.local';
+      $('loginEmail').value = 'demo@annapurnadata.local';
       $('loginPassword').value = 'Demo access';
       if (new URLSearchParams(location.search).get('preview') === '1') {
         activateWorkspace(DEMO_DATA, {
           organization: { name: 'Demo Institution' },
           role: 'demo analyst',
-          user: { email: 'demo@credence.local', user_metadata: { full_name: 'Demo Analyst' } },
+          user: { email: 'demo@annapurnadata.local', user_metadata: { full_name: 'Demo Analyst' } },
           dataset: { name: 'BRICS Bank Credit Risk' }
         }, 'demo');
       } else {
@@ -493,7 +493,7 @@
     });
     $('prevPage').addEventListener('click', () => { if(state.explorerPage>1){state.explorerPage--;renderExplorer();} });
     $('nextPage').addEventListener('click', () => { const pages=Math.ceil(state.filteredRows.length/state.pageSize); if(state.explorerPage<pages){state.explorerPage++;renderExplorer();} });
-    $('downloadExplorer').addEventListener('click', () => downloadRows('credence_filtered_dataset.csv', state.filteredRows, { type: 'explorer', country: $('filterCountry').value, bank: $('filterBank').value, year_from: $('filterYearFrom').value, year_to: $('filterYearTo').value, quality: $('filterQuality').value, search: $('filterSearch').value }));
+    $('downloadExplorer').addEventListener('click', () => downloadRows('annapurna_filtered_dataset.csv', state.filteredRows, { type: 'explorer', country: $('filterCountry').value, bank: $('filterBank').value, year_from: $('filterYearFrom').value, year_to: $('filterYearTo').value, quality: $('filterQuality').value, search: $('filterSearch').value }));
     $$('[data-density]').forEach(btn => btn.addEventListener('click', () => { $$('[data-density]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); $('explorerTable').closest('.table-panel').classList.toggle('compact',btn.dataset.density==='compact'); }));
     $('columnButton').addEventListener('click',()=>showToast('Column controls','Custom visible columns will be persisted with institutional accounts in the backend phase.'));
   }
@@ -578,14 +578,14 @@
     const matrix=exportMatrix();
     $('previewCount').textContent=`${num(matrix.count,0)} rows`;
     const c=$('exportCountry').value==='all'?'brics':$('exportCountry').value.toLowerCase().replace(/\s+/g,'-');
-    $('fileNamePreview').textContent=`credence_${c}_${state.exportFormat}.csv`;
+    $('fileNamePreview').textContent=`annapurna_${c}_${state.exportFormat}.csv`;
     $('fileMetaPreview').textContent=`${matrix.headers.length} columns · UTF-8 CSV · client-ready`;
     $('previewTable').querySelector('thead').innerHTML=`<tr>${matrix.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;
     $('previewTable').querySelector('tbody').innerHTML=matrix.rows.slice(0,9).map(row=>`<tr>${row.map(v=>`<td>${esc(v===null||v===undefined?'':typeof v==='number'?num(v,2):v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${matrix.headers.length}">No rows in this scope.</td></tr>`;
   }
 
   function downloadCustomExport(){
-    const matrix=exportMatrix();const c=$('exportCountry').value==='all'?'brics':$('exportCountry').value.toLowerCase().replace(/\s+/g,'-');downloadCsv(`credence_${c}_${state.exportFormat}.csv`,matrix.headers,matrix.rows,{type:'institution_export',configuration:getExportConfig()});
+    const matrix=exportMatrix();const c=$('exportCountry').value==='all'?'brics':$('exportCountry').value.toLowerCase().replace(/\s+/g,'-');downloadCsv(`annapurna_${c}_${state.exportFormat}.csv`,matrix.headers,matrix.rows,{type:'institution_export',configuration:getExportConfig()});
   }
 
   function initProfiles(){
@@ -620,12 +620,12 @@
     const readiness=SUMMARY.coveragePct;$('qualityKpis').innerHTML=[kpiCard('Ready observations',SUMMARY.readyRows,`${readiness}% of master records`,'✓','accent'),kpiCard('Review observations',SUMMARY.reviewRows,'Excluded from clean exports','!','warning'),kpiCard('Flagged source cells',SUMMARY.placeholderCells,'Placeholder value “93” detected','◇','warning'),kpiCard('Duplicate bank-years',0,'Unique institution-period keys','▤','accent')].join('');
     $('qualityCountryBars').innerHTML=SUMMARY.countryStats.map(c=>{const pct=c.observations?c.readyRows/c.observations*100:0;return `<div><div class="quality-bar-head"><strong>${esc(c.country)}</strong><span>${c.readyRows}/${c.observations} ready · ${num(pct,1)}%</span></div><div class="quality-track"><div class="quality-fill" style="width:${pct}%"></div></div></div>`;}).join('');
     const issues=DATA.filter(r=>r.qualityStatus==='Review');$('issueCount').textContent=`${issues.length} records`;$('qualityRows').innerHTML=issues.map(r=>`<tr><td>${esc(r.country)}</td><td><div class="institution-cell"><span class="bank-monogram">${initials(r.bank)}</span><div><strong>${esc(r.bank)}</strong><small>Source review required</small></div></div></td><td>${r.year}</td><td>${r.qualityFlags.map(f=>esc(f.replace(': placeholder value 93 in source',''))).join(', ')}</td><td>${statusBadge(r.qualityStatus)}</td></tr>`).join('');
-    $('downloadQualityLog').addEventListener('click',()=>downloadCsv('credence_quality_issue_log.csv',['Country','Bank','Year','Issue'],issues.map(r=>[r.country,r.bank,r.year,r.qualityFlags.join('; ')])),{once:true});
+    $('downloadQualityLog').addEventListener('click',()=>downloadCsv('annapurna_quality_issue_log.csv',['Country','Bank','Year','Issue'],issues.map(r=>[r.country,r.bank,r.year,r.qualityFlags.join('; ')])),{once:true});
   }
 
   function renderDictionary(){
     $('dictionaryCards').innerHTML=Object.entries(metricConfig).map(([key,cfg])=>`<article class="dictionary-card"><div class="dictionary-top"><span class="dictionary-code">${esc(key)}</span><span class="dictionary-unit">${esc(cfg.unit)}</span></div><h3>${esc(cfg.label)}</h3><p>${esc(cfg.description)}</p><div class="dictionary-meta"><div><span>Data type</span><strong>Numeric</strong></div><div><span>Frequency</span><strong>Annual</strong></div><div><span>Null allowed</span><strong>Yes, flagged</strong></div></div></article>`).join('');
-    $('downloadDictionary').addEventListener('click',()=>downloadCsv('credence_data_dictionary.csv',['Variable ID','Label','Unit','Definition'],Object.entries(metricConfig).map(([key,c])=>[key,c.label,c.unit,c.description])),{once:true});
+    $('downloadDictionary').addEventListener('click',()=>downloadCsv('annapurna_data_dictionary.csv',['Variable ID','Label','Unit','Definition'],Object.entries(metricConfig).map(([key,c])=>[key,c.label,c.unit,c.description])),{once:true});
   }
 
   function initCommonFilters(){
